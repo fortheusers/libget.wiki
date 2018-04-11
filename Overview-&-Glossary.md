@@ -87,6 +87,6 @@ U: switch/mytool/mytool.nro
 
 The first two files are marked `G: `, as they should only be modified when the app is first installed. The actual .nro (executable), however, is marked `U: ` since it should be modified on every update.
 
-*Most* apps should be able to work with these restricted characters. An wanted scenario may occur if a change to one of the `G: ` files is a breaking change (for example, the layout of the .cfg file changes). In this scenario, it is up to the app developer to not introduce breaking changes to files that aren't intended to be updated.
+*Most* apps should be able to work with these restricted characters. An unwanted scenario may occur if a change to one of the `G: ` files is a breaking change (for example, the layout of the .cfg file changes). In this scenario, it is up to the app developer to not introduce breaking changes to files that aren't intended to be updated.
 
 Package managers on the PC get around this problem by providing post- and pre- install scripts, but that isn't easily solved on the constrained type of environments that **get** runs in. In a breaking scenario, it may be up to the user to manually merge their data (or remove+install the app, rather than update).
