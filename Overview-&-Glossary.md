@@ -77,3 +77,16 @@ When a package is removed, the cached manifest is parsed to determine which file
 For now, see [this gist](https://gist.github.com/vgmoose/90f48949c95927c8e92c990bd6985b38) for the manifest.install file syntax. If one of these files does not exist while running the repogen script, one will be generated for every file in the package, with every file in the `U: ` state.
 
 In the above example, however, it may be useful to have a splash screen be in the `G: ` state, so that it is only copied upon the first install. On updates, the file should not be overwritten (as the user may have replaced it with their own copy).
+
+Example manifest.install file for the mytool app described in the above section:
+```
+G: mytool/splash.png
+G: switch/mytool/custom_data.cfg
+U: switch/mytool/mytool.nro
+```
+
+The first two files are marked `G: `, as they should only be modified when the app is first installed. The actual .nro (executable), however, is marked `U: ` since it should be modified on every update.
+
+*Most* apps should be able to work with these restricted characters. An wanted scenario may occur if a change to one of the `G: ` files is a breaking change (for example, the layout of the .cfg file changes). In this scenario, it is up to the app developer to not introduce breaking changes to files that aren't intended to be updated.
+
+Package managers on the PC get around this problem by providing post- and pre- install scripts, but that isn't easily solved on the constrained type of environments that **get** runs in. In a breaking scenario, it may be up to the user to manually merge their data (or remove+install the app, rather than update).
