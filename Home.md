@@ -1,7 +1,7 @@
 Welcome to the **get** wiki! **get** is a low dependency package manager that reads data and packages from multiple static web servers.
 
 Repo hosting resources:
-- Overview of remote calls, states, and manifests
+- [Overview of remote calls, states, and manifests](https://github.com/vgmoose/get/wiki/Overview---Glossary)
 - Generate repo and packages using Python script
 - Manually setup repo and packages
 
