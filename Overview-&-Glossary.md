@@ -5,10 +5,10 @@ If no `repos.json` file exists, a default one will be created. When packages are
 
 As of this time of writing, packages from different repos are simply both added, but in the future [these packages should be merged](https://github.com/vgmoose/get/issues/7).
 
-For info on the repos.json local file syntax, see TODO: insert wiki link
+For info on the repos.json local file syntax, see [this `.get/repos.json` file](https://github.com/vgmoose/libget/blob/master/.get/repos.json).
 
 ## Repos
-The strictest definition of a repo is simply a http(s) URL that contains a `repo.json` file. For example, SwitchBru's repo URL is `http://switchbru.com/appstore/`, and so the repo json is at [`https://switchbru.com/appstore/repo.json`](https://switchbru.com/appstore/repo.json).
+The strictest definition of a repo is simply a http(s) URL that contains a `repo.json` file. For example, the Switch default repo URL is `https://switch.apps.fortheusers.org`, and so the repo json is at [`https://switch.apps.fortheusers.org/repo.json`](https://switch.apps.fortheusers.org/repo.json).
 
 This contains a list of every package on the server. The layout is as follows:
 ```
@@ -44,10 +44,10 @@ Package layout:
 }
 ```
 
-These `Package` objects fill out the `packages` list in the `Repo`, detailed in the above section. **All** fields are optional except the `name` field. The only ones used internally by **get** at this time are: `category`, `version`, `description`, `author`, and `title`. Anything else can be added to be used by whatever web frontend you choose. (For instance, SwitchBru's [HTML frontend](https://github.com/pwsincd/switch-appstore)).
+These `Package` objects fill out the `packages` list in the `Repo`, detailed in the above section. **All** fields are optional except the `name` field. The only ones used internally by **get** at this time are: `category`, `version`, `description`, `author`, and `title`. Anything else can be added to be used by whatever web frontend you choose. (For instance, 4TU's [HTML frontend](https://github.com/pwsincd/switch-appstore)).
 
 ### Contents
-A Package is presented to the user as something to be installed, updated, or deleted. The currently installed packages are tracked in the configuration directory (TODO: link).
+A Package is presented to the user as something to be installed, updated, or deleted. The currently installed packages are tracked in the configuration directory within the `.get/packages` folder.
 
 The package itself is from a zip located on the remote at `/zips/name.zip`. This zip should contain the exact file structure that should be unzipped into the local filesystem. For instance, the contents of a Switch homebrew usually goes in `/switch/`, however it may have additional resources that are somewhere else on the filesystem.
 
