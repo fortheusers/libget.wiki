@@ -5,7 +5,7 @@ To generate a repo with packages, our build tool [Spinarak](https://gitlab.com/4
 ## pkgbuild.json
 This file is used in our internal metadata repos by [Spinarak](https://gitlab.com/4TU/spinarak) to generate the `repo.json`, `manifest.install`, and `info.json` files, which are used by libget.
 
-libget itself does not interact with this file at this time. For info on its structure, see [Spinarak's wiki](https://gitlab.com/4TU/spinarak/wikis/pkgbuild.json-specification)
+libget itself does not interact with this file directly at this time. For info on its structure, see [Spinarak's wiki](https://gitlab.com/4TU/spinarak/wikis/pkgbuild.json-specification)
 
 ## repo.json
 This file is available on `/repo.json` from the main repository URL, and its format is [described here](https://github.com/vgmoose/libget/wiki/Overview-&-Glossary#repos). The package entry payload spec is as follows:
@@ -24,7 +24,7 @@ This file is available on `/repo.json` from the main repository URL, and its for
 | `changelog`|string| A detailed history of changes made to this package over time, can be as long as desired |
 
 ## info.json
-The info.json file is installed locally to the libget client alongside a manifest.install file. They can be located under the `./.get/packages/[PKGNAME]/` folder, relative to where the libget client is running.
+The info.json file is installed locally to the libget client alongside a manifest.install file. They can be located under the `./.get/packages/[PKGNAME]/` folder, relative to where the libget client is running. Prior to that, they exist only within a package's zip file.
 
 When Spinarak is used, all of the information in this json is directly from the [`info` payload section.](https://gitlab.com/4TU/spinarak/wikis/pkgbuild.json-specification).
 
