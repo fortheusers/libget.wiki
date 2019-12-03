@@ -30,6 +30,8 @@ When Spinarak is used, all of the information in this json is directly from the 
 
 Although the entire `info.json` is saved to the disk when a package is installed, only the `version` key is ever read by a libget client. This key is used to compare against the `version` key on the server's repo.json, and if the locally installed version string doesn't match the one on the server, an update notification is displayed.
 
+TODO: Use more of the fields from above in this info.json as well to track packages while offline (and a `repo.json` is unavailabel)
+
 TODO: Use an incrementing internal integer `versionCode` that's separate from the string version, to know if an update is older or newer than the one on the server.
 
 |Key|Type|Description|
