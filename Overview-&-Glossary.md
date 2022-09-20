@@ -8,7 +8,7 @@ As of this time of writing, packages from different repos are simply both added,
 For info on the repos.json local file syntax, see [this `.get/repos.json` file](https://github.com/vgmoose/libget/blob/master/.get/repos.json).
 
 ## Repos
-The strictest definition of a repo is simply a http(s) URL that contains a `repo.json` file. For example, the Switch default repo URL is `https://switch.apps.fortheusers.org`, and so the repo json is at [`https://switch.apps.fortheusers.org/repo.json`](https://switch.apps.fortheusers.org/repo.json).
+The strictest definition of a repo is simply a http(s) URL that contains a `repo.json` file. For example, the Switch default repo URL is `https://switchbru.com/appstore`, and so the repo json is at [`/repo.json`](https://switchbru.com/appstore/repo.json). Wii U's equivalent is [here](https://wiiubru.com/appstore/repo.json).
 
 This contains a list of every package on the server. The layout is as follows:
 ```
